@@ -442,7 +442,6 @@ class FasterRCNN(Task):
     def compute_loss(
         self, x, y, y_pred, sample_weight, training=True, **kwargs
     ):
-
         # 1. Unpack the inputs
         images = x
         gt_boxes = y["boxes"]

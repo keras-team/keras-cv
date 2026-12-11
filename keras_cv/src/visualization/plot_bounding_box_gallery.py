@@ -50,7 +50,7 @@ def plot_bounding_box_gallery(
     legend_handles=None,
     rows=3,
     cols=3,
-    **kwargs
+    **kwargs,
 ):
     """Plots a gallery of images with corresponding bounding box annotations.
 
@@ -180,5 +180,5 @@ def plot_bounding_box_gallery(
         legend_handles=legend_handles,
         rows=rows,
         cols=cols,
-        **kwargs
+        **kwargs,
     )

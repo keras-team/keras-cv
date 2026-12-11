@@ -62,7 +62,7 @@ class GroupPointsByBoundingBoxes(
         label_index=None,
         min_points_per_bounding_boxes=0,
         max_points_per_bounding_boxes=2000,
-        **kwargs
+        **kwargs,
     ):
         super().__init__(**kwargs)
 

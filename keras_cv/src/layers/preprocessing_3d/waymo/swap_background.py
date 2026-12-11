@@ -60,7 +60,7 @@ class SwapBackground(base_augmentation_layer_3d.BaseAugmentationLayer3D):
         bounding_boxes,
         additional_point_clouds,
         additional_bounding_boxes,
-        **kwargs
+        **kwargs,
     ):
         # Use the current frame bounding boxes to determine valid bounding
         # boxes.

@@ -50,7 +50,7 @@ class GlobalRandomScaling(base_augmentation_layer_3d.BaseAugmentationLayer3D):
         y_factor=None,
         z_factor=None,
         preserve_aspect_ratio=False,
-        **kwargs
+        **kwargs,
     ):
         super().__init__(**kwargs)
         if not x_factor:

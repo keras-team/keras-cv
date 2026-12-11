@@ -56,9 +56,15 @@ class ROISamplerTest(TestCase):
         gt_classes = np.array([[2, 10, -1]], dtype=np.int32)
         gt_classes = gt_classes[..., np.newaxis]
         gt_masks = mask_value * np.ones((1, 20, 20), dtype=np.uint8)
-        _, sampled_gt_boxes, _, sampled_gt_classes, _, sampled_gt_masks, _ = (
-            roi_sampler(rois, gt_boxes, gt_classes, gt_masks)
-        )
+        (
+            _,
+            sampled_gt_boxes,
+            _,
+            sampled_gt_classes,
+            _,
+            sampled_gt_masks,
+            _,
+        ) = roi_sampler(rois, gt_boxes, gt_classes, gt_masks)
         # given we only choose 1 positive sample, and `append_label` is False,
         # only the 2nd ROI is chosen.
         expected_gt_boxes = np.array([[0.0, 0.0, 0, 0.0], [0.0, 0.0, 0, 0.0]])

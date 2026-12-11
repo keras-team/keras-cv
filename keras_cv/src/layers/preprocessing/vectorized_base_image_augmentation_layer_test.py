@@ -76,7 +76,7 @@ class VectorizedAssertionLayer(VectorizedBaseImageAugmentationLayer):
         keypoints=None,
         segmentation_mask=None,
         transformation=None,
-        **kwargs
+        **kwargs,
     ):
         assert isinstance(image, TF_ALL_TENSOR_TYPES)
         assert isinstance(label, TF_ALL_TENSOR_TYPES)
@@ -95,7 +95,7 @@ class VectorizedAssertionLayer(VectorizedBaseImageAugmentationLayer):
         bounding_boxes=None,
         keypoints=None,
         segmentation_masks=None,
-        **kwargs
+        **kwargs,
     ):
         assert isinstance(images, TF_ALL_TENSOR_TYPES)
         assert isinstance(labels, TF_ALL_TENSOR_TYPES)
@@ -111,7 +111,7 @@ class VectorizedAssertionLayer(VectorizedBaseImageAugmentationLayer):
         transformations=None,
         bounding_boxes=None,
         labels=None,
-        **kwargs
+        **kwargs,
     ):
         assert isinstance(images, TF_ALL_TENSOR_TYPES)
         assert isinstance(transformations, TF_ALL_TENSOR_TYPES)
@@ -127,7 +127,7 @@ class VectorizedAssertionLayer(VectorizedBaseImageAugmentationLayer):
         bounding_boxes=None,
         images=None,
         raw_images=None,
-        **kwargs
+        **kwargs,
     ):
         assert isinstance(labels, TF_ALL_TENSOR_TYPES)
         assert isinstance(transformations, TF_ALL_TENSOR_TYPES)
@@ -144,7 +144,7 @@ class VectorizedAssertionLayer(VectorizedBaseImageAugmentationLayer):
         labels=None,
         images=None,
         raw_images=None,
-        **kwargs
+        **kwargs,
     ):
         assert isinstance(bounding_boxes["boxes"], TF_ALL_TENSOR_TYPES)
         assert isinstance(bounding_boxes["classes"], TF_ALL_TENSOR_TYPES)
@@ -162,7 +162,7 @@ class VectorizedAssertionLayer(VectorizedBaseImageAugmentationLayer):
         bounding_boxes=None,
         images=None,
         raw_images=None,
-        **kwargs
+        **kwargs,
     ):
         assert isinstance(keypoints, TF_ALL_TENSOR_TYPES)
         assert isinstance(transformations, TF_ALL_TENSOR_TYPES)
@@ -181,7 +181,7 @@ class VectorizedAssertionLayer(VectorizedBaseImageAugmentationLayer):
         bounding_boxes=None,
         images=None,
         raw_images=None,
-        **kwargs
+        **kwargs,
     ):
         assert isinstance(segmentation_masks, TF_ALL_TENSOR_TYPES)
         assert isinstance(transformations, TF_ALL_TENSOR_TYPES)

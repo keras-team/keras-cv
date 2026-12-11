@@ -54,7 +54,7 @@ class GlobalRandomRotation(base_augmentation_layer_3d.BaseAugmentationLayer3D):
         max_rotation_angle_x=None,
         max_rotation_angle_y=None,
         max_rotation_angle_z=None,
-        **kwargs
+        **kwargs,
     ):
         super().__init__(**kwargs)
         max_rotation_angle_x = (

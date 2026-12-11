@@ -60,7 +60,7 @@ def plot_segmentation_mask_gallery(
     y_pred=None,
     rows=3,
     cols=3,
-    **kwargs
+    **kwargs,
 ):
     """Plots a gallery of images with corresponding segmentation masks.
 

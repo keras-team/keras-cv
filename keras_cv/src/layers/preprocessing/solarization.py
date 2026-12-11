@@ -79,7 +79,7 @@ class Solarization(VectorizedBaseImageAugmentationLayer):
         addition_factor=0.0,
         threshold_factor=0.0,
         seed=None,
-        **kwargs
+        **kwargs,
     ):
         super().__init__(seed=seed, **kwargs)
         self.seed = seed
