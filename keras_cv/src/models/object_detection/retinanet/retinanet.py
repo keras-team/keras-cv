@@ -398,6 +398,8 @@ class RetinaNet(Task):
         super().compile(loss=losses, **kwargs)
 
     def compute_loss(self, x, y, y_pred, sample_weight, **kwargs):
+        if isinstance(x, dict):
+            x = x["images"]
         y_for_label_encoder = bounding_box.convert_format(
             y,
             source=self.bounding_box_format,

@@ -128,7 +128,7 @@ class RetinaNetTest(TestCase):
         xs, ys = _create_bounding_box_dataset(bounding_box_format)
 
         # call once
-        _ = retinanet(xs)
+        _ = retinanet({"images": xs})
         self.assertEqual(len(retinanet.trainable_variables), 32)
 
     @pytest.mark.large  # Fit is slow, so mark these large.
@@ -248,7 +248,7 @@ class RetinaNetTest(TestCase):
                 box_variance=[0.1, 0.1, 0.2, 0.2],
             ),
         )
-        model(ops.ones(shape=(2, 224, 224, 3)))
+        model({"images": ops.ones(shape=(2, 224, 224, 3))})
 
     def test_tf_dataset_data_generator(self):
         if config.backend() != "tensorflow":
@@ -262,17 +262,21 @@ class RetinaNetTest(TestCase):
                 "classes": tf.ones((3,), dtype=tf.float32),
             }
 
-            yield {"images": image, "bounding_boxes": bounding_boxes}
+            yield ({"images": image}, bounding_boxes)
 
         data = tf.data.Dataset.from_generator(
             generator=data_generator,
-            output_signature={
-                "images": tf.TensorSpec(shape=(512, 512, 3), dtype=tf.float32),
-                "bounding_boxes": {
+            output_signature=(
+                {
+                    "images": tf.TensorSpec(
+                        shape=(512, 512, 3), dtype=tf.float32
+                    )
+                },
+                {
                     "boxes": tf.TensorSpec(shape=(None, 4), dtype=tf.float32),
                     "classes": tf.TensorSpec(shape=(None,), dtype=tf.float32),
                 },
-            },
+            ),
         ).batch(1)
 
         model = keras_cv.models.RetinaNet(
@@ -291,7 +295,9 @@ class RetinaNetTest(TestCase):
             jit_compile=False,
         )
 
-        model.fit(data, epochs=1, batch_size=1, steps_per_epoch=1)
+        model.fit(
+            data, epochs=1, batch_size=1, steps_per_epoch=1, shuffle=False
+        )
 
 
 @pytest.mark.large

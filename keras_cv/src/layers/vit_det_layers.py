@@ -107,6 +107,7 @@ class AddRelativePositionalEmbedding(keras.layers.Layer):
                 positions.
         """
         max_rel_dist = 2 * max(query_size, key_size) - 1
+        rel_pos = ops.cast(rel_pos, dtype=self.compute_dtype)
 
         if ops.shape(rel_pos)[0] != max_rel_dist:
             rel_pos_resized = ops.image.resize(

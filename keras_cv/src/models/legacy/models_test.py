@@ -73,7 +73,7 @@ class ModelsTest:
             include_rescaling=False,
             include_top=False,
             input_shape=single_channel_input_shape,
-            **args
+            **args,
         )
 
         output_shape = model.output_shape
@@ -112,7 +112,7 @@ class ModelsTest:
             include_rescaling=False,
             include_top=False,
             input_shape=four_channel_input_shape,
-            **args
+            **args,
         )
 
         output_shape = model.output_shape
@@ -151,7 +151,7 @@ class ModelsTest:
             include_top=False,
             input_tensor=inputs,
             pooling="avg",
-            **args
+            **args,
         )
 
         x = inputs

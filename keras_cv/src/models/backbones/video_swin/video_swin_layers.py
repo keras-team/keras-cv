@@ -456,6 +456,7 @@ class VideoSwinWindowAttention(keras.Model):
         self.qkv_bias = qkv_bias
         self.attn_drop_rate = attn_drop_rate
         self.proj_drop_rate = proj_drop_rate
+        self.supports_masking = True
 
     def get_relative_position_index(
         self, window_depth, window_height, window_width
