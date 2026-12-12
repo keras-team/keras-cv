@@ -50,7 +50,7 @@ class CenterPillarBackbone(Backbone):
         stackwise_down_filters,
         stackwise_up_filters,
         input_shape=(None, None, 128),
-        **kwargs
+        **kwargs,
     ):
         self.stackwise_down_blocks = stackwise_down_blocks
         self.stackwise_down_filters = stackwise_down_filters

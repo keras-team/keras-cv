@@ -45,7 +45,7 @@ class RandomAspectRatio(BaseImageAugmentationLayer):
         interpolation="bilinear",
         bounding_box_format=None,
         seed=None,
-        **kwargs
+        **kwargs,
     ):
         super().__init__(**kwargs)
         self.interpolation = get_interpolation(interpolation)

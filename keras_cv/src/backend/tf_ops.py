@@ -14,14 +14,22 @@
 from keras_cv.src.backend import config
 
 if config.keras_3():
-    from keras.src.backend.tensorflow import *  # noqa: F403, F401
-    from keras.src.backend.tensorflow import (  # noqa: F403, F401
-        convert_to_numpy,
-    )
-    from keras.src.backend.tensorflow.core import *  # noqa: F403, F401
-    from keras.src.backend.tensorflow.math import *  # noqa: F403, F401
-    from keras.src.backend.tensorflow.nn import *  # noqa: F403, F401
-    from keras.src.backend.tensorflow.numpy import *  # noqa: F403, F401
+    from keras.src.backend import tensorflow as tensorflow_backend
+
+    if hasattr(tensorflow_backend, "ops"):
+        from keras.src.backend.tensorflow.ops import *  # noqa: F403, F401
+        from keras.src.backend.tensorflow.ops.math import *  # noqa: F403, F401
+        from keras.src.backend.tensorflow.ops.nn import *  # noqa: F403, F401
+        from keras.src.backend.tensorflow.ops.numpy import *  # noqa: F403, F401
+    else:
+        from keras.src.backend.tensorflow import *  # noqa: F403, F401
+        from keras.src.backend.tensorflow import (  # noqa: F403, F401
+            convert_to_numpy,
+        )
+        from keras.src.backend.tensorflow.core import *  # noqa: F403, F401
+        from keras.src.backend.tensorflow.math import *  # noqa: F403, F401
+        from keras.src.backend.tensorflow.nn import *  # noqa: F403, F401
+        from keras.src.backend.tensorflow.numpy import *  # noqa: F403, F401
 else:
     # isort: off
     from keras_core.src.backend.tensorflow import *  # noqa: F403, F401

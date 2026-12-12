@@ -61,7 +61,7 @@ class FrustumRandomPointFeatureNoise(
         phi_width,
         max_noise_level=None,
         exclude_classes=None,
-        **kwargs
+        **kwargs,
     ):
         super().__init__(**kwargs)
 

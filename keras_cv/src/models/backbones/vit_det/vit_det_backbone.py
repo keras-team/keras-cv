@@ -97,7 +97,7 @@ class ViTDetBackbone(Backbone):
         window_size=14,
         global_attention_indices=[2, 5, 8, 11],
         layer_norm_epsilon=1e-6,
-        **kwargs
+        **kwargs,
     ):
         img_input = utils.parse_model_inputs(
             input_shape, input_tensor, name="images"

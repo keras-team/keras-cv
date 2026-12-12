@@ -10,7 +10,7 @@ pycocotools
 packaging
 flake8
 isort
-black
+black==23.12.1
 pytest
 build
-namex>=0.0.8
+namex==0.0.8

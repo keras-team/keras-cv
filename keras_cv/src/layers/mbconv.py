@@ -41,7 +41,7 @@ class MBConvBlock(keras.layers.Layer):
         bn_momentum=0.9,
         activation="swish",
         survival_probability: float = 0.8,
-        **kwargs
+        **kwargs,
     ):
         """
         Implementation of the MBConv block (Mobile Inverted Residual Bottleneck)

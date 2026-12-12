@@ -96,7 +96,7 @@ class FusedMBConvBlock(keras.layers.Layer):
         bn_momentum=0.9,
         activation="swish",
         survival_probability: float = 0.8,
-        **kwargs
+        **kwargs,
     ):
         super().__init__(**kwargs)
         self.input_filters = input_filters

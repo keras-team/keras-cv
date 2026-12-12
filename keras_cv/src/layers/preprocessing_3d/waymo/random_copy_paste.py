@@ -65,7 +65,7 @@ class RandomCopyPaste(base_augmentation_layer_3d.BaseAugmentationLayer3D):
         label_index=None,
         min_paste_bounding_boxes=0,
         max_paste_bounding_boxes=10,
-        **kwargs
+        **kwargs,
     ):
         super().__init__(**kwargs)
         if label_index and label_index < 0:
@@ -96,7 +96,7 @@ class RandomCopyPaste(base_augmentation_layer_3d.BaseAugmentationLayer3D):
         bounding_boxes,
         object_point_clouds,
         object_bounding_boxes,
-        **kwargs
+        **kwargs,
     ):
         del point_clouds
         num_paste_bounding_boxes = random.uniform(

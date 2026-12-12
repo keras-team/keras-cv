@@ -56,7 +56,7 @@ class YoloXPAFPN(keras.layers.Layer):
         in_channels=(256, 512, 1024),
         use_depthwise=False,
         activation="silu",
-        **kwargs
+        **kwargs,
     ):
         super().__init__(**kwargs)
         self.in_channels = in_channels
