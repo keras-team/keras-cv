@@ -8,8 +8,8 @@
 > 📢 KerasCV is moving to [KerasHub](https://github.com/keras-team/keras-hub/)! 📢
 > Read [the announcement](https://github.com/keras-team/keras-hub/issues/1831).
 >
-> KerasCV will not continue to work as is; nothing will break. All development
-> of new vision models should move to KerasHub.
+> KerasCV will continue to work as is; nothing will break. However, new vision
+> models are all developed in KerasHub.
 
 KerasCV is a library of modular computer vision components that work natively
 with TensorFlow, JAX, or PyTorch. Built on Keras 3, these models, layers, 

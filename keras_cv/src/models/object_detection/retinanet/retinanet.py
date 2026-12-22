@@ -216,11 +216,10 @@ class RetinaNet(Task):
         # box_pred is always in "center_yxhw" delta-encoded no matter what
         # format you pass in.
 
-        inputs = {"images": images}
         outputs = {"box": box_pred, "classification": cls_pred}
 
         super().__init__(
-            inputs=inputs,
+            inputs=images,
             outputs=outputs,
             **kwargs,
         )
@@ -398,8 +397,6 @@ class RetinaNet(Task):
         super().compile(loss=losses, **kwargs)
 
     def compute_loss(self, x, y, y_pred, sample_weight, **kwargs):
-        if isinstance(x, dict):
-            x = x["images"]
         y_for_label_encoder = bounding_box.convert_format(
             y,
             source=self.bounding_box_format,

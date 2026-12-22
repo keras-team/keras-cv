@@ -567,6 +567,10 @@ class VideoSwinWindowAttention(keras.Model):
         x = self.proj_drop(x, training=training)
         return x
 
+    def compute_mask(self, inputs, mask=None):
+        # We take a mask in `call`, but we don't want a mask on the result.
+        return None
+
     def get_config(self):
         config = super().get_config()
         config.update(
