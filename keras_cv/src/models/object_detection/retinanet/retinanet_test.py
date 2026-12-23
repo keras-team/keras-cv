@@ -291,7 +291,9 @@ class RetinaNetTest(TestCase):
             jit_compile=False,
         )
 
-        model.fit(data, epochs=1, batch_size=1, steps_per_epoch=1)
+        model.fit(
+            data, epochs=1, batch_size=1, steps_per_epoch=1, shuffle=False
+        )
 
 
 @pytest.mark.large

@@ -456,6 +456,7 @@ class VideoSwinWindowAttention(keras.Model):
         self.qkv_bias = qkv_bias
         self.attn_drop_rate = attn_drop_rate
         self.proj_drop_rate = proj_drop_rate
+        self.supports_masking = True
 
     def get_relative_position_index(
         self, window_depth, window_height, window_width
@@ -565,6 +566,10 @@ class VideoSwinWindowAttention(keras.Model):
         x = self.proj(x)
         x = self.proj_drop(x, training=training)
         return x
+
+    def compute_mask(self, inputs, mask=None):
+        # We take a mask in `call`, but we don't want a mask on the result.
+        return None
 
     def get_config(self):
         config = super().get_config()
