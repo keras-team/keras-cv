@@ -13,10 +13,8 @@
 # limitations under the License.
 import os
 import pathlib
-import sys
 
 import tensorflow as tf
-from absl import flags
 
 from keras_cv.src.datasets.pascal_voc import segmentation
 from keras_cv.src.tests.test_case import TestCase
@@ -27,7 +25,7 @@ extracted_dir = os.path.join("VOCdevkit", "VOC2012")
 class PascalVocSegmentationDataTest(TestCase):
     def setUp(self):
         super().setUp()
-        self.tempdir = self.get_tempdir()
+        self.tempdir = self.get_temp_dir()
         # Note that this will not work with bazel, need to be rewritten into
         # relying on FLAGS.test_srcdir
         self.test_data_tar_path = os.path.abspath(
@@ -38,14 +36,6 @@ class PascalVocSegmentationDataTest(TestCase):
                 "VOC_mini.tar",
             )
         )
-
-    def get_tempdir(self):
-        try:
-            flags.FLAGS.test_tmpdir
-        except flags.UnparsedFlagAccessError:
-            # Need to initialize flags when running `pytest`.
-            flags.FLAGS(sys.argv, known_only=True)
-        return self.create_tempdir().full_path
 
     def test_download_data(self):
         # Since the original data package is too large, we use a small package

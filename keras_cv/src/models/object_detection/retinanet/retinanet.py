@@ -216,11 +216,10 @@ class RetinaNet(Task):
         # box_pred is always in "center_yxhw" delta-encoded no matter what
         # format you pass in.
 
-        inputs = {"images": images}
         outputs = {"box": box_pred, "classification": cls_pred}
 
         super().__init__(
-            inputs=inputs,
+            inputs=images,
             outputs=outputs,
             **kwargs,
         )
