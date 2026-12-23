@@ -221,7 +221,6 @@ class SAMTest(TestCase):
         self.assertEqual(iou_pred.shape, (1, 4))
         self.assertEqual(num_parameters, 4_058_340)
 
-    @pytest.mark.large
     @parameterized.named_parameters(
         [
             ("float32", "float32"),
@@ -229,6 +228,7 @@ class SAMTest(TestCase):
             ("bfloat16", "bfloat16"),
         ]
     )
+    @pytest.mark.large
     def test_end_to_end_model_predict(self, dtype_policy):
         import threading
 
@@ -240,50 +240,60 @@ class SAMTest(TestCase):
                 keras.mixed_precision, "dtype_policy", lambda: "float32"
             )()
             keras.mixed_precision.set_global_policy(dtype_policy)
-            model = SegmentAnythingModel(
-                backbone=self.image_encoder,
-                prompt_encoder=self.prompt_encoder,
-                mask_decoder=self.mask_decoder,
-            )
+            try:
+                model = SegmentAnythingModel(
+                    backbone=self.image_encoder,
+                    prompt_encoder=self.prompt_encoder,
+                    mask_decoder=self.mask_decoder,
+                )
 
-            # We use box-only prompting for this test.
-            mask_prompts = self.get_prompts(1, "boxes")
-            inputs = {
-                "images": np.ones((1, 1024, 1024, 3)),
-            }
-            inputs.update(mask_prompts)
+                # We use box-only prompting for this test.
+                mask_prompts = self.get_prompts(1, "boxes")
+                inputs = {
+                    "images": np.ones((1, 1024, 1024, 3)),
+                }
+                inputs.update(mask_prompts)
 
-            # Check the number of parameters
-            num_parameters = np.sum([np.prod(x.shape) for x in model.weights])
-            self.assertEqual(num_parameters, 89_670_912 + 6_476 + 4_058_340)
+                # Check the number of parameters
+                num_parameters = np.sum(
+                    [np.prod(x.shape) for x in model.weights]
+                )
+                self.assertEqual(num_parameters, 89_670_912 + 6_476 + 4_058_340)
 
-            # Forward pass through the model
-            outputs = model.predict(inputs)
-            masks, iou_pred = outputs["masks"], outputs["iou_pred"]
+                # Forward pass through the model
+                outputs = model.predict(inputs)
+                masks, iou_pred = outputs["masks"], outputs["iou_pred"]
 
-            # Check the output is equal to the one we expect if we
-            # run each component separately. This is to confirm that
-            # the graph is getting compiled correctly i.e. the jitted
-            # execution is equivalent to the eager execution.
-            features = self.image_encoder(inputs["images"])
-            outputs_ex = self.prompt_encoder(
-                {k: v for k, v in inputs.items() if k != "images"}
-            )
-            outputs_ex = self.mask_decoder(
-                {
-                    "image_embeddings": features,
-                    "image_pe": outputs_ex["dense_positional_embeddings"],
-                    "sparse_prompt_embeddings": outputs_ex["sparse_embeddings"],
-                    "dense_prompt_embeddings": outputs_ex["dense_embeddings"],
-                },
-            )
-            masks_ex, iou_pred_ex = outputs_ex["masks"], outputs_ex["iou_pred"]
+                # Check the output is equal to the one we expect if we
+                # run each component separately. This is to confirm that
+                # the graph is getting compiled correctly i.e. the jitted
+                # execution is equivalent to the eager execution.
+                features = self.image_encoder(inputs["images"])
+                outputs_ex = self.prompt_encoder(
+                    {k: v for k, v in inputs.items() if k != "images"}
+                )
+                outputs_ex = self.mask_decoder(
+                    {
+                        "image_embeddings": features,
+                        "image_pe": outputs_ex["dense_positional_embeddings"],
+                        "sparse_prompt_embeddings": outputs_ex[
+                            "sparse_embeddings"
+                        ],
+                        "dense_prompt_embeddings": outputs_ex[
+                            "dense_embeddings"
+                        ],
+                    },
+                )
+                masks_ex, iou_pred_ex = (
+                    outputs_ex["masks"],
+                    outputs_ex["iou_pred"],
+                )
 
-            self.assertAllClose(masks, masks_ex, atol=1e-4)
-            self.assertAllClose(iou_pred, iou_pred_ex, atol=1e-4)
-
-            # Reset the global policy
-            keras.mixed_precision.set_global_policy(old_policy)
+                self.assertAllClose(masks, masks_ex, atol=1e-4)
+                self.assertAllClose(iou_pred, iou_pred_ex, atol=1e-4)
+            finally:
+                # Reset the global policy
+                keras.mixed_precision.set_global_policy(old_policy)
 
     @pytest.mark.extra_large
     def test_end_to_end_model_save(self):

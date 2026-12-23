@@ -149,21 +149,30 @@ def _download_data_file(
     Returns:
         the path to the folder of extracted data.
     """
+    fname = os.path.basename(data_url)
     if not local_dir_path:
         # download to ~/.keras/datasets/fname
-        cache_dir = os.path.join(os.path.expanduser("~"), ".keras/datasets")
-        fname = os.path.join(cache_dir, os.path.basename(data_url))
+        cache_dir = None
+        cache_subdir = "datasets"
+        target_dir = os.path.join(os.path.expanduser("~"), ".keras", "datasets")
     else:
         # Make sure the directory exists
-        if not os.path.exists(local_dir_path):
-            os.makedirs(local_dir_path, exist_ok=True)
+        local_dir_path = os.path.expanduser(local_dir_path)
+        os.makedirs(local_dir_path, exist_ok=True)
         # download to local_dir_path/fname
-        fname = os.path.join(local_dir_path, os.path.basename(data_url))
-    data_directory = os.path.join(os.path.dirname(fname), extracted_dir)
+        cache_dir = local_dir_path
+        cache_subdir = ""
+        target_dir = local_dir_path
+    data_directory = os.path.join(target_dir, extracted_dir)
     if not override_extract and os.path.exists(data_directory):
         logging.info("data directory %s already exist", data_directory)
         return data_directory
-    data_file_path = keras.utils.get_file(fname=fname, origin=data_url)
+    data_file_path = keras.utils.get_file(
+        fname=fname,
+        origin=data_url,
+        cache_dir=cache_dir,
+        cache_subdir=cache_subdir,
+    )
     # Extra the data into the same directory as the tar file.
     data_directory = os.path.dirname(data_file_path)
     logging.info("Extract data into %s", data_directory)

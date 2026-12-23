@@ -1,5 +1,8 @@
 [tool.black]
 line-length = 80
+# This target-version is only here to tell black to not add a trailing comma to
+# lines that end with **kwargs.
+target-version = ["py35"]
 
 [tool.isort]
 profile = "black"
